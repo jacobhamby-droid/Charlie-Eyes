@@ -25,6 +25,11 @@ Works with any number of Charlies on the same Wi-Fi channel (no router needed).
 - Left alone he looks around, daydreams, yawns, and eventually sleeps.
 - Sounds are soft, lower-pitched, and pet-like.
 
+## App control over Bluetooth (BLE)
+Charlie advertises as **Charlie-Eyes**. Open `charlie-ble.html` in Chrome (desktop or Android) to try it, or build the
+installable PWA with the prompt in `docs/LOVABLE_PROMPT.md`. Commands, status format and UUIDs are in
+`docs/BLE_PROTOCOL.md`. Web Bluetooth does not work on iPhone.
+
 ## Serial (115200)
 `d` demo, `n` next anim, `c` next color, `o` rotate, `m` mirror, `s` sleep/wake, `f` fps, `v` volume, `A`-`Z` sound test.
 

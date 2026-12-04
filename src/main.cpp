@@ -7,6 +7,8 @@
     touch    -> poke / pet / swipe-down menu
     IMU      -> shake, free-fall, auto-rotate so he is always face up
     flash    -> remembers eye color + orientation
+    ESP-NOW  -> shares mood with nearby Charlies
+    BLE      -> app control (Chrome / PWA), see charlie_ble.h and docs/BLE_PROTOCOL.md
 
   Serial (115200):  h mic debug  v volume  t/a test timer/alarm ring  A-Z sound test
                     d demo all animations   n next animation   c next color
@@ -25,6 +27,7 @@
 #include "ESP_I2S.h"
 #include "es8311.h"
 #include "charlie_core.h"
+#include "charlie_ble.h"
 
 // ---- Waveshare ESP32-S3-Touch-AMOLED-1.75 pins
 #define LCD_CS    12
@@ -345,6 +348,7 @@ void setup() {
   snd::setVolume(ch::settings.vol);
   setupAudio();
   setupEspNow();
+  cble::begin();  // after ESP-NOW so Wi-Fi is already up when BLE starts
 
   ch::init(fb, esp_random());
   ch::start(millis());
@@ -368,6 +372,7 @@ void loop() {
   lastFrame = now;
 
   handleSerial();
+  cble::poll(now);
   if (now - lastBroadcast > (ch::pendingEvent ? 40 : 600)) { lastBroadcast = now; broadcastMood(); }
 
   ch::Input in;
